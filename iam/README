@@ -1,0 +1,5 @@
+- voms-export-users.py runs on the voms server and generates a csv with current users of a given VO. Usage: python3 voms-export-users.py voms_lz
+
+- csv2iam.py runs on iam server, takes csv from voms_export. Configured by ini file. Needs a scim client.
+
+- code to import users into DIRAC is part of the GridPPDIRAC repo (MultiIAMService.py)
