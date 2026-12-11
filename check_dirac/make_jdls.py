@@ -186,10 +186,10 @@ def make_jdls(user_VO, sites_to_check):
       jdlfile_special.write(JDLTEXT % (site, jobname, platform, special_requirement))
       jdlfile_special.close()
       # 3) check that setting the Platform does not break job submission/matching
-      filename = site + ".el7.jdl"
+      filename = site + ".el9.jdl"
       jdlfile_special = open(filename, 'w')
       jobname = "DiracTestPlatform"
-      platform = "EL7"
+      platform = "EL9"
       special_requirement = ""
       jdlfile_special.write(JDLTEXT % (site, jobname, platform, special_requirement))
       jdlfile_special.close()

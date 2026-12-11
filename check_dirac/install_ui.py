@@ -9,15 +9,13 @@ import datetime
 import time
 import re
 import pexpect
+import platform
 
 from subprocess import Popen, PIPE
 from check_dirac_helpers import simple_run, complex_run
 from check_dirac_helpers import extract_diracos_version
 
-# (including for choosing cvmfs UI)
-# no more PY2
-# UI_VERSION = "7.3.36"
-UI_VERSION = "8.0.31"
+UI_VERSION = "8.0.89"
 
 PARAMETERS = {"USERCERT": os.path.expanduser("~/.globus/usercert.pem"),
               "USERKEY": os.path.expanduser("~/.globus/userkey.pem"),}
@@ -32,12 +30,24 @@ def setup_test_dir(user_VO, install_type):
   # el = platform.linux_distribution()[1].split('.')[0]
   # dirac_test_dir = dirac_test_dir+'_EL'+ str(el)
 
-  py_ver = "py3"
+  py_ver = "py3" # this is obsolete
   # ignore python versions if using cvmfs install
-  if install_type == "cvmfs":
-    py_ver = "cvmfs"
-  dirac_test_dir = dirac_test_dir + '_' + py_ver
+  el = '_dummy'
 
+  if install_type == "cvmfs":
+    el = "_cvmfs"
+  else:
+    eltmp = platform.platform()
+    if 'el7' in eltmp:
+      el = '_EL7'
+    elif 'el8' in eltmp:
+      el = '_EL8'
+    elif 'el9' in eltmp:
+      el = '_EL9'
+    else:
+      el = '_UNKNOWN'
+
+  dirac_test_dir = dirac_test_dir+ str(el)
 
   # this should only happen if program was quit in anger
   # the main purpose of this function is to annoy Simon :-)
@@ -63,7 +73,7 @@ def install_local_ui(user_VO, proxypasswd):
   # at this point we are in the newly created directory
   pwd = os.getcwd()
 
-  curl_cmd = ["curl", "-LO", "https://github.com/DIRACGrid/DIRACOS2/releases/latest/download/DIRACOS-Linux-x86_64.sh"]
+  curl_cmd = ["curl", "-fLO", "https://github.com/DIRACGrid/DIRACOS2/releases/latest/download/DIRACOS-Linux-x86_64.sh"]
   simple_run(curl_cmd)
   os.chmod("DIRACOS-Linux-x86_64.sh", 0o744)
 

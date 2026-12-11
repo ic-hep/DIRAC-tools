@@ -15,7 +15,6 @@ import check_dirac_helpers
 def main():
   """This is where all the action is. """
   print("Welcome to the basic dirac test script.")
-  print("Please make sure you are using an EL7,8 or 9 compatible machine.")
   print("You will also need a valid user certificate in $HOME/.globus \n")
 
   # 0. Sanity checks
@@ -24,9 +23,9 @@ def main():
   # 1. Setup a UI
   # pick which VO to test, default: gridpp
   print("Which VO do you want to test (default: gridpp) ?")
-  user_VO = input("Your choices are: gridpp, lz, lsst, solidexperiment.org, skatelescope.eu: ") \
+  user_VO = input("Your choices are: gridpp, lz: ") \
             or "gridpp"
-  if user_VO not in ["gridpp", "lz", "lsst", "solidexperiment.org", "skatelescope.eu"]:
+  if user_VO not in ["gridpp", "lz"]:
     print(f"Testing for {user_VO} VO is not supported.")
     sys.exit(0)
 
@@ -43,19 +42,13 @@ def main():
   # aiming for good UK coverage, ARC and HTCondor
   sites_to_check = ["LCG.UKI-LT2-IC-HEP.uk",
                     "LCG.UKI-LT2-QMUL.uk",
-                    "LCG.UKI-LT2-Brunel.uk",
-                    "LCG.UKI-NORTHGRID-LANCS-HEP.uk"
-                    "LCG.UKI-NORTHGRID-LIV-HEP.uk",
+                    "LCG.UKI-NORTHGRID-LANCS-HEP.uk",
                     "LCG.UKI-SCOTGRID-GLASGOW.uk",
-                    "LCG.UKI-SOUTHGRID-RALPP.uk"]
+                    "LCG.UKI-SOUTHGRID-RALPP.uk",
+                    "LCG.RAL-LCG2.uk"]
 
-  if user_VO == "solidexperiment.org":
-    sites_to_check = ["LCG.UKI-LT2-IC-HEP.uk", "LCG.BEgrid.ULB-VUB.be"]
-
-  if user_VO == "skatelescope.eu":
-    sites_to_check = ["LCG.UKI-LT2-IC-HEP.uk", "LCG.UKI-NORTHGRID-MAN-HEP.uk",
-                      "LCG.RAL-LCG2.uk", "LCG.SARA-MATRIX.nl"]
   if user_VO == "lz":
+    sites_to_check.remove("LCG.RAL-LCG2.uk")
     sites_to_check.append("CLOUD.UKI-LT2-IC-HEP-lz.uk")
 
   make_jdls.make_jdls(user_VO, sites_to_check)
@@ -102,10 +95,10 @@ def main():
       command_log = install_ui.complex_run(sub_cmd)
       check_dirac_helpers.jobid_to_file(command_log, outfile)
 
-      print(f"Submitting EL7 job for {user_VO} VO to {site}")
-      outfile.write(f"Submitting EL7 job for {user_VO} VO to {site}\n")
+      print(f"Submitting EL9 job for {user_VO} VO to {site}")
+      outfile.write(f"Submitting EL9 job for {user_VO} VO to {site}\n")
       sub_cmd = ["dirac-wms-job-submit", "-f",
-                 "jobs.log", "LCG.UKI-LT2-IC-HEP.uk.el7.jdl"]
+                 "jobs.log", "LCG.UKI-LT2-IC-HEP.uk.el9.jdl"]
       command_log = install_ui.complex_run(sub_cmd)
       check_dirac_helpers.jobid_to_file(command_log, outfile)
 
